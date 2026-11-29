@@ -1,16 +1,16 @@
 # irisminer
 
-High-performance multi-algorithm NVIDIA CUDA GPU miner for Windows, Linux, and HiveOS.
+High-performance NVIDIA CUDA GPU miner for Windows, Linux, and HiveOS (current release `v0.2.1` supports Solvyren `SVY` / `smw16_2048`).
 
 - **Lightweight & self-contained**: Native CUDA Driver API executable (~1.7 MB Windows ZIP / ~3.2 MB static Linux archive, `GLIBC <= 2.31`) — no WSL2, Python, or CUDA Toolkit required.
 - **Optimized CUDA kernels**: Fused shared-memory INT8 Tensor Core kernels (`SM 8.0+`) with coalesced DP4A fallback (`SM 6.1–7.5`) and low-latency auto-batching.
-- **Transparent DevFee**: Declared upfront in release notes and startup logs; DevFee rounds begin only after a 15-minute warm-up window so short benchmark runs remain unaffected.
+- **Transparent DevFee**: `1.00%` time-based mining window (up to 36 seconds per hour, starting only after a 15-minute warm-up so short benchmark runs remain unaffected), declared upfront in release notes and startup logs.
 
 ## Supported Algorithms
 
 | Algorithm | Coin | DevFee | Supported GPUs | Protocols | Guide |
 |---|---|---:|---|---|---|
-| `smw16_2048` | Solvyren (`SVY`) | `1.00%` | NVIDIA `SM 6.1`–`SM 12.0` (GTX 10xx/16xx, RTX 20xx–50xx, T4/A100/H100) | Stratum v1 (`stratum+ssl://`, `stratum+tcp://`), Official `SMW/1` (`tls://`) | [SVY Guide](docs/algos/svy.md) |
+| `smw16_2048` | Solvyren (`SVY`) | `1.00%` (time window) | NVIDIA `SM 6.1`–`SM 12.0` (GTX 10xx/16xx, RTX 20xx–50xx, T4/A100/H100) | Stratum v1 (`stratum+ssl://`, `stratum+tcp://`), Official `SMW/1` (`tls://`) | [SVY Guide](docs/algos/svy.md) |
 
 ## Reference Hashrates (`smw16_2048`)
 
@@ -28,6 +28,8 @@ Download the latest archive from [Releases](https://github.com/TravelerNeuer/iri
 
 ### Windows (x64)
 
+Extract the ZIP archive and run:
+
 ```cmd
 irisminer.exe -a <algo> -o <pool_url> -u <WALLET.WORKER> -p x
 ```
@@ -41,6 +43,8 @@ irisminer.exe -a smw16_2048 -o stratum+ssl://svy.suprnova.cc:8485 -u YOUR_SVY_WA
 ### Linux (x86_64)
 
 ```bash
+tar -xzf irisminer-0.2.1-linux-x86_64.tar.gz
+cd irisminer-0.2.1
 chmod +x irisminer
 ./irisminer -a smw16_2048 -o stratum+ssl://svy.suprnova.cc:8485 -u YOUR_SVY_WALLET.rig01 -p x
 ```
@@ -72,15 +76,16 @@ Algorithm-specific flags are documented in each coin guide under `docs/algos/`.
 
 ## HiveOS Custom Miner
 
-1. Copy the **`irisminer-<version>.tar.gz`** URL from [Releases](https://github.com/TravelerNeuer/irisminer/releases/latest) (e.g., `irisminer-0.2.0.tar.gz`).
+1. Copy the **`irisminer-<version>.tar.gz`** URL from [Releases](https://github.com/TravelerNeuer/irisminer/releases/latest) (e.g., `irisminer-0.2.1.tar.gz`).
 2. In your HiveOS Flight Sheet, select **Custom** miner and paste the URL into **Installation URL** (name `irisminer` and version are auto-detected).
 3. Set **Hash algorithm** (e.g., `smw16_2048`), **Wallet and worker template** (`%WAL%.%WORKER_NAME%`), **Pool URL**, and **Pass** (`x`).
 4. Add any optional algorithm flags in **Extra config arguments** (see the corresponding guide in `docs/algos/`).
 
-## Requirements & Verification
+## Requirements, Verification & Notices
 
 - **NVIDIA Drivers**:
-  - `SM 6.1`–`SM 9.0` (GTX 10xx/16xx, RTX 20xx/30xx/40xx, T4/V100/A100/H100): built with CUDA 12.2 (PTX 8.2) — requires Driver **R535+** (Linux `>= 535.x` / Windows `>= 536.x`).
-  - `SM 10.0` / `SM 12.0` (Blackwell RTX 50xx / B200): native CUDA 12.8 CUBINs — requires Driver **R570+**.
-- **Linux Compatibility**: Statically linked C++ runtime and OpenSSL (`GLIBC <= 2.31` — verified on Ubuntu 20.04, Ubuntu 22.04, Debian 12, and Ubuntu 24.04).
+  - `SM 6.1`–`SM 9.0` (GTX 10xx/16xx, RTX 20xx/30xx/40xx, T4/V100/A100/H100): built with CUDA 12.2 (PTX 8.2) — NVIDIA Driver **R535+** recommended.
+  - `SM 10.0` / `SM 12.0` (Blackwell RTX 50xx / B200): built with CUDA 12.8 native CUBINs — NVIDIA Driver **R570+** recommended.
+- **Linux Compatibility**: Statically linked C++ runtime and OpenSSL 1.1.1f (`GLIBC <= 2.31` — verified on Ubuntu 20.04, Ubuntu 22.04, Debian 12, and Ubuntu 24.04).
 - **Checksums**: Always verify downloaded archives against the published `SHA256SUMS` file before running.
+- **Third-Party Notices**: Linux and HiveOS static releases include software developed by the OpenSSL Project for use in the OpenSSL Toolkit (https://www.openssl.org/) and cryptographic software written by Eric Young (`eay@cryptsoft.com`). See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
