@@ -7,8 +7,8 @@
 `smw16_2048` implements Solvyren's `SMW-16/2048 v1` matrix proof-of-work for NVIDIA CUDA GPUs (`SM 6.1` through `SM 12.0`).
 
 - **Default DevFee**: `1.00%` (starts after a 15-minute warm-up window).
-- **Kernels**: Shared-memory fused INT8 Tensor Core (`mma.sync`, `SM 8.0+`) with coalesced DP4A fallback (`SM 6.1–7.5`).
-- **Fast-block tuning**: Auto-batch sizing (`SMs × 256`, capped at `16,384` nonces) keeps kernel launches around `~12 ms` on mid/high-end Ada GPUs, minimizing stale shares on SVY's 10-second block cadence and keeping Windows WDDM telemetry responsive.
+- **Kernels**: Shared-memory fused INT8 Tensor Core (`SM 8.0+`) with coalesced DP4A fallback (`SM 6.1–7.5`).
+- **Fast-block tuning**: Auto-batch sizing (`SMs × 256`, capped at `16,384` nonces) keeps kernel launch latency low for SVY's 10-second block cadence.
 - **Dual-protocol auto-routing**: The pool URL scheme automatically selects standard **Stratum v1** or official **`SMW/1`**.
 - **Address validation**: Built-in SS58-42 checksum validation prevents mining to mistyped payout addresses.
 
@@ -84,26 +84,12 @@ chmod +x irisminer
 --batch <auto|N>             Nonces per kernel launch per GPU (default: auto = SMs * 256, max 16384)
 ```
 
-## Benchmarks
+## Reference Hashrates
 
-All measurements below were collected on **Windows x64** with default auto-tuning (`--matmul auto --batch auto`).
+| GPU | Hashrate | Power |
+|---|---:|---:|
+| RTX 4070 Ti SUPER | ~1.48 MH/s | ~255 W |
+| RTX 4070 Ti | ~1.25 MH/s | ~180 W |
+| RTX 4060 Laptop | ~440 kH/s | ~60 W |
 
-| GPU | Power Limit | `irisminer v0.2.0` Hashrate | Power / Efficiency | Baseline (Same GPU & Power) | Raw Speedup | Net Advantage (after 1% DevFee) |
-|---|---:|---:|---:|---|---:|---:|
-| **RTX 4070 Ti SUPER** | 255 W | **1.48 MH/s** (`1,477–1,483 kH/s`) | `254.7 W` (`5.81 kH/W`) | Live pool steady-state | — | — |
-| **RTX 4070 Ti** | 210 W | **1.24–1.30 MH/s** | `209.6 W` (`6.07–6.18 kH/W`) | Live pool steady-state | — | — |
-| **RTX 4070 Ti** | 180 W | **1.24 MH/s** (`1,240.7 kH/s`) | `179.8 W` (`6.90 kH/W`) | `suprminer v1.9.64` (`-a svy`, Windows): `1,089.5 kH/s` (10s) / `1,073.5 kH/s` (median) / `1,010.3 kH/s` (30s total) | **+13.9% to +15.6%** (`+22.8%` vs 30s total) | **+12.7% to +14.4%** (`+21.6%` vs 30s total) |
-| **RTX 4060 Laptop** | 60 W | **440 kH/s** (`434–440 kH/s`) | `59.9 W` (`7.33 kH/W`) | Official `Solvyren SMW 1.6.8+`: `402.9 kH/s` (`b=6144`) / `408.1 kH/s` (`b=12288`) | **+7.8% to +9.2%** | **+6.7% to +8.1%** |
-
-### Test Methodology & Notes
-
-1. **Same-GPU ABBA vs `suprminer v1.9.64` (`RTX 4070 Ti @ 180 W`, Windows x64)**:
-   - Four alternating live Stratum v1 legs (`A1 -> B1 -> B2 -> A2`) on the exact same GPU and `180 W` power limit (`Driver 591.59`), using the identical `smw16_2048` fused CUDA kernel (`batch=15360`).
-   - Efficiency improved by **`+13.3%`** (`6.90` vs `6.09 kH/W`).
-   - `suprminer` uses `76,800`-nonce launches (`~65–70 ms/launch`), whereas `irisminer` defaults to `15,360` nonces (`~12 ms/launch`), reducing stale risk on 10-second block switches and avoiding Windows WDDM telemetry stalls.
-   - *Fairness note*: `suprminer` release notes state that its Windows builds are compiled without physical GPU testing and tuned primarily on Linux (where its published `RTX 4070 Ti SUPER @ 285 W` rate is `1.49–1.51 MH/s`, `~5.26 kH/W`, compared to our `1.48 MH/s` at `255 W`, `5.81 kH/W`).
-2. **Same-GPU vs Official `Solvyren SMW 1.6.8+` (`RTX 4060 Laptop @ 60 W`, Windows x64)**:
-   - Direct measurement of the published `irisminer v0.2.0` binary (`439.87 kH/s` 10-second offline benchmark; `434–440 kH/s` live Stratum v1 with `15/15` accepted shares across 7 consecutive blocks) against the official `Solvyren SMW 1.6.8` CUDA kernel (unchanged in `1.6.9+`).
-   - Runs natively on Windows with a `1.7 MB` ZIP — no WSL2, Ubuntu container, or Python environment required.
-3. **Kernel Parity Verification**:
-   - The `RTX 4070 Ti` and `RTX 4070 Ti SUPER` measurements used the identical fused INT8 Tensor Core CUDA kernel shipped in `irisminer v0.2.0` (verified on `RTX 4060 Laptop` to have zero overhead after `v0.2.0` packaging).
+*Approximate values measured with default auto-tuning (`--matmul auto --batch auto`). You can test your own GPU locally at any time with `irisminer -a smw16_2048 --benchmark 10`.*
