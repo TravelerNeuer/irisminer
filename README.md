@@ -2,8 +2,8 @@
 
 High-performance multi-algorithm NVIDIA CUDA GPU miner for Windows, Linux, and HiveOS.
 
-- **Zero runtime bloat**: Native CUDA Driver API executable (~1.7 MB Windows ZIP / ~3.2 MB static Linux archive, `GLIBC <= 2.31`) — no WSL2, Python, or CUDA Toolkit required.
-- **Hand-tuned GPU kernels**: Fused shared-memory INT8 Tensor Core kernels (`SM 8.0+`) with coalesced DP4A fallback (`SM 6.1–7.5`) and low-latency auto-batching tuned for fast block times.
+- **Lightweight & self-contained**: Native CUDA Driver API executable (~1.7 MB Windows ZIP / ~3.2 MB static Linux archive, `GLIBC <= 2.31`) — no WSL2, Python, or CUDA Toolkit required.
+- **Optimized CUDA kernels**: Fused shared-memory INT8 Tensor Core kernels (`SM 8.0+`) with coalesced DP4A fallback (`SM 6.1–7.5`) and low-latency auto-batching.
 - **Transparent DevFee**: Declared upfront in release notes and startup logs; DevFee rounds begin only after a 15-minute warm-up window so short benchmark runs remain unaffected.
 
 ## Supported Algorithms
@@ -12,18 +12,15 @@ High-performance multi-algorithm NVIDIA CUDA GPU miner for Windows, Linux, and H
 |---|---|---:|---|---|---|
 | `smw16_2048` | Solvyren (`SVY`) | `1.00%` | NVIDIA `SM 6.1`–`SM 12.0` (GTX 10xx/16xx, RTX 20xx–50xx, T4/A100/H100) | Stratum v1 (`stratum+ssl://`, `stratum+tcp://`), Official `SMW/1` (`tls://`) | [SVY Guide](docs/algos/svy.md) |
 
-## Measured Performance (`smw16_2048` / SVY)
+## Reference Hashrates (`smw16_2048`)
 
-Real-hardware Windows x64 measurements (`--batch auto --matmul auto`, NVIDIA CUDA INT8 Tensor Core):
+| GPU | Hashrate | Power |
+|---|---:|---:|
+| RTX 4070 Ti SUPER | ~1.48 MH/s | ~255 W |
+| RTX 4070 Ti | ~1.25 MH/s | ~180 W |
+| RTX 4060 Laptop | ~440 kH/s | ~60 W |
 
-| GPU | Power Limit | `irisminer v0.2.0` | Efficiency | Same-GPU Baseline | Advantage (Raw / Net\*) |
-|---|---:|---:|---:|---|---|
-| **RTX 4070 Ti SUPER** | 255 W | **1.48 MH/s** (`1,477–1,483 kH/s`) | **5.81 kH/W** | Live pool steady-state | — |
-| **RTX 4070 Ti** | 210 W | **1.24–1.30 MH/s** | **6.18 kH/W** | Live pool steady-state | — |
-| **RTX 4070 Ti** | 180 W | **1.24 MH/s** (`1,241 kH/s`) | **6.90 kH/W** | `suprminer v1.9.64` (`1.09 MH/s` 10s / `1.07 MH/s` median, Windows) | **+13.9% to +15.6%** (`+12.7%`–`+14.4%` net\*) |
-| **RTX 4060 Laptop** | 60 W | **440 kH/s** (`434–440 kH/s`) | **7.33 kH/W** | Official `Solvyren SMW 1.6.8+` (`403–408 kH/s`) | **+7.8% to +9.2%** (`+6.7%`–`+8.1%` net\*) |
-
-\* *Net advantage deducts `irisminer`'s `1.00%` DevFee against `0%`-miner-fee baselines. On RTX 4070 Ti @ 180 W, symmetric 4-leg ABBA live Stratum v1 testing also measured `+13.3%` higher energy efficiency (`6.90` vs `6.09 kH/W`); note that `suprminer` release notes state its Windows builds are primarily Linux-tuned and untested on Windows GPUs. See [docs/algos/svy.md](docs/algos/svy.md#benchmarks) for full test conditions.*
+*Approximate values with default auto-tuning (`--batch auto`). Actual hashrate varies with clocks, power limit, cooling, and driver version.*
 
 ## Quick Start
 
@@ -35,7 +32,7 @@ Download the latest archive from [Releases](https://github.com/TravelerNeuer/iri
 irisminer.exe -a <algo> -o <pool_url> -u <WALLET.WORKER> -p x
 ```
 
-Example (`smw16_2048` / SVY on Stratum v1 TLS — see [SVY Guide](docs/algos/svy.md) for TCP & official `SMW/1` endpoints):
+Example (`smw16_2048` / SVY on Stratum v1 TLS — see [SVY Guide](docs/algos/svy.md) for TCP and official `SMW/1` endpoints):
 
 ```cmd
 irisminer.exe -a smw16_2048 -o stratum+ssl://svy.suprnova.cc:8485 -u YOUR_SVY_WALLET.rig01 -p x
