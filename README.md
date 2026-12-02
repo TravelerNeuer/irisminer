@@ -5,13 +5,13 @@ High-performance NVIDIA CUDA GPU miner for Windows, Linux, and HiveOS (current r
 - **Lightweight & self-contained**: Native CUDA Driver API executable (~1.6 MB Windows ZIP / ~3.2 MB static Linux archive, `GLIBC <= 2.31`) — no WSL2, Python, or CUDA Toolkit required.
 - **Optimized NVIDIA CUDA support**: Native CUDA kernels covering `SM 6.1`–`SM 12.0` (GTX 10xx/16xx through RTX 50xx) with automatic per-GPU tuning at startup.
 - **Pool failover & optional GPU tuning**: Repeat `-o` for ordered failover across mixed Stratum v1 and `SMW/1` pools; optional NVML `--pl`, `--lock-cclock`, and `--lock-mclock` flags restore limits cleanly on exit.
-- **Transparent DevFee**: `1.00%` time-based mining window (up to 36 seconds per hour, starting only after a 15-minute warm-up so short benchmark runs remain unaffected), declared upfront in release notes and startup logs.
+- **Transparent DevFee**: Fixed `1.00%` developer fee for `smw16_2048` (`SVY`), declared upfront in `--list-algos` and startup logs.
 
 ## Supported Algorithms
 
 | Algorithm | Coin | DevFee | Supported GPUs | Protocols | Guide |
 |---|---|---:|---|---|---|
-| `smw16_2048` | Solvyren (`SVY`) | `1.00%` (time window) | NVIDIA `SM 6.1`–`SM 12.0` (GTX 10xx/16xx, RTX 20xx–50xx, T4/A100/H100) | Stratum v1 (`stratum+ssl://`, `stratum+tcp://`), Official `SMW/1` (`tls://`) | [SVY Guide](docs/algos/svy.md) |
+| `smw16_2048` | Solvyren (`SVY`) | `1.00%` | NVIDIA `SM 6.1`–`SM 12.0` (GTX 10xx/16xx, RTX 20xx–50xx, T4/A100/H100) | Stratum v1 (`stratum+ssl://`, `stratum+tcp://`), Official `SMW/1` (`tls://`) | [SVY Guide](docs/algos/svy.md) |
 
 ## Reference Hashrates (`smw16_2048`)
 
@@ -83,8 +83,8 @@ Algorithm-specific flags are documented in each coin guide under `docs/algos/`.
 ## Requirements, Verification & Notices
 
 - **NVIDIA Drivers**:
-  - `SM 6.1`–`SM 9.0` (GTX 10xx/16xx, RTX 20xx/30xx/40xx, T4/V100/A100/H100): built with CUDA 12.2 (PTX 8.2) — NVIDIA Driver **R535+** recommended.
-  - `SM 10.0` / `SM 12.0` (Blackwell RTX 50xx / B200): built with CUDA 12.8 native CUBINs — NVIDIA Driver **R570+** recommended.
+  - `SM 6.1`–`SM 9.0` (GTX 10xx/16xx, RTX 20xx/30xx/40xx, T4/V100/A100/H100): NVIDIA Driver **R535+** recommended.
+  - `SM 10.0` / `SM 12.0` (Blackwell RTX 50xx / B200): NVIDIA Driver **R570+** recommended.
 - **Linux Compatibility**: Statically linked C++ runtime and OpenSSL 1.1.1f (`GLIBC <= 2.31` — verified on Ubuntu 20.04, Ubuntu 22.04, Debian 12, and Ubuntu 24.04).
 - **Checksums**: Always verify downloaded archives against the published `SHA256SUMS` file before running.
 - **Third-Party Notices**: Linux and HiveOS static releases include software developed by the OpenSSL Project for use in the OpenSSL Toolkit (https://www.openssl.org/) and cryptographic software written by Eric Young (`eay@cryptsoft.com`). See [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
