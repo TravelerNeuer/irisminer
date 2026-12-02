@@ -7,8 +7,7 @@
 `smw16_2048` implements Solvyren's `SMW-16/2048 v1` matrix proof-of-work for NVIDIA CUDA GPUs (`SM 6.1` through `SM 12.0`).
 
 - **Default DevFee**: `1.00%` time-based mining window (up to 36 seconds per hour, starting after a 15-minute warm-up).
-- **Kernels**: Shared-memory fused INT8 Tensor Core (`SM 8.0+`) and shared-memory fused DP4A (`SM 6.1–7.5`).
-- **4-SMSP wave-aligned auto-batching**: Auto-batching strictly aligns to `4 warps/SM` (`SMs × 128`, targeting `12 warps/SM` up to `65,536` nonces within VRAM budget), keeping all 4 warp schedulers balanced across mid-range and flagship GPUs (including 66–170 SM cards) while keeping per-batch latency around ~15–20 ms.
+- **Automatic GPU tuning**: Automatically selects the optimal backend and batch size per GPU at startup across `SM 6.1`–`SM 12.0`.
 - **Dual-protocol auto-routing & failover**: The pool URL scheme automatically selects **Stratum v1** or official **`SMW/1`**. Repeat `-o` to define an ordered failover list (mixing protocols is supported).
 - **Address validation**: Built-in SS58-42 checksum validation prevents mining to mistyped payout addresses.
 
@@ -78,11 +77,11 @@ cd irisminer-0.2.2
 ## Algorithm-Specific Options
 
 ```text
---matmul <auto|tensor|dp4a>  Matrix multiplication backend (default: auto)
-                             auto   - auto-tunes INT8 Tensor Core vs fused DP4A at startup
-                             tensor - prefer INT8 Tensor Core (SM 8.0+; falls back to DP4A if unsupported)
-                             dp4a   - force shared-memory fused DP4A path (SM 6.1+)
---batch <auto|N>             Nonces per kernel launch per GPU (default: auto = 4-SMSP aligned, max 131072)
+--matmul <auto|tensor|dp4a>  Backend selection (default: auto)
+                             auto   - automatically benchmarks and selects the fastest backend
+                             tensor - prefer Tensor Core backend (SM 8.0+)
+                             dp4a   - force compatibility backend (SM 6.1+)
+--batch <auto|N>             Batch size per GPU (default: auto, 1..131072)
 --lock-cclock <MHz>          Optional NVML core clock lock (requires admin/root; reset on exit)
 --lock-mclock <MHz>          Optional NVML memory clock lock (requires admin/root; reset on exit)
 --pl <watts>                 Optional NVML power limit in watts (requires admin/root; restored on exit)
