@@ -3,7 +3,7 @@
 High-performance NVIDIA CUDA GPU miner for Windows, Linux, and HiveOS (current release `v0.2.2` supports Solvyren `SVY` / `smw16_2048`).
 
 - **Lightweight & self-contained**: Native CUDA Driver API executable (~1.6 MB Windows ZIP / ~3.2 MB static Linux archive, `GLIBC <= 2.31`) — no WSL2, Python, or CUDA Toolkit required.
-- **Optimized CUDA kernels**: Shared-memory fused INT8 Tensor Core (`SM 8.0+`) and shared-memory fused DP4A (`SM 6.1–7.5`) kernels with 4-SMSP wave-aligned auto-batching across GTX 10xx through RTX 50xx.
+- **Optimized NVIDIA CUDA support**: Native CUDA kernels covering `SM 6.1`–`SM 12.0` (GTX 10xx/16xx through RTX 50xx) with automatic per-GPU tuning at startup.
 - **Pool failover & optional GPU tuning**: Repeat `-o` for ordered failover across mixed Stratum v1 and `SMW/1` pools; optional NVML `--pl`, `--lock-cclock`, and `--lock-mclock` flags restore limits cleanly on exit.
 - **Transparent DevFee**: `1.00%` time-based mining window (up to 36 seconds per hour, starting only after a 15-minute warm-up so short benchmark runs remain unaffected), declared upfront in release notes and startup logs.
 
