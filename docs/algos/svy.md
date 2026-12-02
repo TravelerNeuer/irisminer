@@ -6,7 +6,7 @@
 
 `smw16_2048` implements Solvyren's `SMW-16/2048 v1` matrix proof-of-work for NVIDIA CUDA GPUs (`SM 6.1` through `SM 12.0`).
 
-- **Default DevFee**: `1.00%` time-based mining window (up to 36 seconds per hour, starting after a 15-minute warm-up).
+- **DevFee**: `1.00%`.
 - **Automatic GPU tuning**: Automatically selects the optimal backend and batch size per GPU at startup across `SM 6.1`–`SM 12.0`.
 - **Dual-protocol auto-routing & failover**: The pool URL scheme automatically selects **Stratum v1** or official **`SMW/1`**. Repeat `-o` to define an ordered failover list (mixing protocols is supported).
 - **Address validation**: Built-in SS58-42 checksum validation prevents mining to mistyped payout addresses.
@@ -20,7 +20,7 @@
 | Stratum v1 over TLS | `stratum+ssl://` | `8485` | `stratum+ssl://svy.suprnova.cc:8485` |
 | Stratum v1 over TCP | `stratum+tcp://` | `8484` | `stratum+tcp://svy.suprnova.cc:8484` |
 
-Supports SVY Stratum v1 pools using the 6-parameter `mining.notify` job format (`mining.subscribe`, `mining.authorize`, `mining.set_difficulty`, `mining.notify`, `mining.submit`, verified live on Suprnova). For safety, `client.reconnect` reconnects only to the user-configured pool endpoint.
+Compatible with standard SVY Stratum v1 pools over TLS and TCP (e.g., Suprnova).
 
 ### 2. Official Solvyren `SMW/1` Pools (`tls://`)
 
