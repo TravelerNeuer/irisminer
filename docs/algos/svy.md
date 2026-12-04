@@ -55,8 +55,8 @@ irisminer.exe -a smw16_2048 --benchmark 10
 ### Linux (x86_64)
 
 ```bash
-tar -xzf irisminer-0.2.2-linux-x86_64.tar.gz
-cd irisminer-0.2.2
+tar -xzf irisminer-0.2.3-linux-x86_64.tar.gz
+cd irisminer-0.2.3
 
 # Option 1: Edit WALLET in start-svy.sh and run
 ./start-svy.sh
@@ -67,7 +67,7 @@ cd irisminer-0.2.2
 
 ### HiveOS Custom Miner Flight Sheet
 
-- **Installation URL**: `https://github.com/TravelerNeuer/irisminer/releases/download/v0.2.2/irisminer-0.2.2.tar.gz`
+- **Installation URL**: `https://github.com/TravelerNeuer/irisminer/releases/download/v0.2.3/irisminer-0.2.3.tar.gz`
 - **Hash algorithm**: `smw16_2048`
 - **Wallet and worker template**: `%WAL%.%WORKER_NAME%`
 - **Pool URL**: `stratum+ssl://svy.suprnova.cc:8485` (add a second line such as `tls://pool.solvyren.com:18444` for automatic failover)
