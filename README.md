@@ -1,6 +1,6 @@
 # irisminer
 
-High-performance NVIDIA CUDA GPU miner for Windows, Linux, and HiveOS (current release `v0.2.2` supports Solvyren `SVY` / `smw16_2048`).
+High-performance NVIDIA CUDA GPU miner for Windows, Linux, and HiveOS (current release `v0.2.3` supports Solvyren `SVY` / `smw16_2048`).
 
 - **Lightweight & self-contained**: Native CUDA Driver API executable (~1.6 MB Windows ZIP / ~3.2 MB static Linux archive, `GLIBC <= 2.31`) — no WSL2, Python, or CUDA Toolkit required.
 - **Optimized NVIDIA CUDA support**: Native CUDA kernels covering `SM 6.1`–`SM 12.0` (GTX 10xx/16xx through RTX 50xx) with automatic per-GPU tuning at startup.
@@ -38,8 +38,8 @@ irisminer.exe -a smw16_2048 -o stratum+ssl://svy.suprnova.cc:8485 -o tls://pool.
 ### Linux (x86_64)
 
 ```bash
-tar -xzf irisminer-0.2.2-linux-x86_64.tar.gz
-cd irisminer-0.2.2
+tar -xzf irisminer-0.2.3-linux-x86_64.tar.gz
+cd irisminer-0.2.3
 # Edit WALLET in start-svy.sh and launch, or run directly:
 ./irisminer -a smw16_2048 -o stratum+ssl://svy.suprnova.cc:8485 -o tls://pool.solvyren.com:18444 -u YOUR_SVY_WALLET.rig01 -p x
 ```
@@ -75,7 +75,7 @@ Algorithm-specific flags are documented in each coin guide under `docs/algos/`.
 
 ## HiveOS Custom Miner
 
-1. Copy the **`irisminer-<version>.tar.gz`** URL from [Releases](https://github.com/TravelerNeuer/irisminer/releases/latest) (e.g., `irisminer-0.2.2.tar.gz`).
+1. Copy the **`irisminer-<version>.tar.gz`** URL from [Releases](https://github.com/TravelerNeuer/irisminer/releases/latest) (e.g., `irisminer-0.2.3.tar.gz`).
 2. In your HiveOS Flight Sheet, select **Custom** miner and paste the URL into **Installation URL** (name `irisminer` and version are auto-detected).
 3. Set **Hash algorithm** (e.g., `smw16_2048`), **Wallet and worker template** (`%WAL%.%WORKER_NAME%`), **Pool URL** (one or more lines for automatic failover), and **Pass** (`x`).
 4. Add any optional algorithm or tuning flags in **Extra config arguments** (see the corresponding guide in `docs/algos/`).
