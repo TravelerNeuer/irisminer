@@ -1,27 +1,30 @@
 # irisminer
 
-High-performance NVIDIA CUDA GPU miner for Windows, Linux, and HiveOS (current release `v0.2.3` supports Solvyren `SVY` / `smw16_2048`).
+High-performance NVIDIA CUDA GPU miner for Windows, Linux, and HiveOS (`v0.3.0` supports Solvyren `SVY` / `smw16_2048` and Nostra `N` / `nostra_scrypt`).
 
-- **Lightweight & self-contained**: Native CUDA Driver API executable (~1.6 MB Windows ZIP / ~3.2 MB static Linux archive, `GLIBC <= 2.31`) — no WSL2, Python, or CUDA Toolkit required.
+- **Lightweight & self-contained**: Native CUDA Driver API executable (~1.8 MB Windows ZIP / ~3.4 MB static Linux archive, `GLIBC <= 2.31`) — no WSL2, Python, or CUDA Toolkit required.
 - **Optimized NVIDIA CUDA support**: Native CUDA kernels covering `SM 6.1`–`SM 12.0` (GTX 10xx/16xx through RTX 50xx) with automatic per-GPU tuning at startup.
-- **Pool failover & optional GPU tuning**: Repeat `-o` for ordered failover across mixed Stratum v1 and `SMW/1` pools; optional NVML `--pl`, `--lock-cclock`, and `--lock-mclock` flags restore limits cleanly on exit.
-- **Transparent DevFee**: Fixed `1.00%` developer fee for `smw16_2048` (`SVY`), declared upfront in `--list-algos` and startup logs.
+- **Pool failover & optional GPU tuning**: Repeat `-o` for ordered failover across supported pools; optional NVML `--pl`, `--lock-cclock`, and `--lock-mclock` flags restore limits cleanly on exit.
+- **Transparent DevFee**: Declared upfront per algorithm in `--list-algos` and startup logs (`1.00%` for `smw16_2048`, `3.00%` for `nostra_scrypt`).
 
 ## Supported Algorithms
 
 | Algorithm | Coin | DevFee | Supported GPUs | Protocols | Guide |
 |---|---|---:|---|---|---|
 | `smw16_2048` | Solvyren (`SVY`) | `1.00%` | NVIDIA `SM 6.1`–`SM 12.0` (GTX 10xx/16xx, RTX 20xx–50xx, T4/A100/H100) | Stratum v1 (`stratum+ssl://`, `stratum+tcp://`), Official `SMW/1` (`tls://`) | [SVY Guide](docs/algos/svy.md) |
+| `nostra_scrypt` | Nostra (`N`) | `3.00%` | NVIDIA `SM 6.1`–`SM 12.0` (GTX 10xx/16xx, RTX 20xx–50xx, T4/A100/H100) | HTTPS JSON Pool (`https://`), Local SOLO Node (`http://`) | [Nostra Guide](docs/algos/nostra.md) |
 
-## Reference Hashrates (`smw16_2048`)
+## Reference Hashrates
 
-| GPU | Hashrate | Power |
-|---|---:|---:|
-| RTX 4070 Ti SUPER | ~1.55 MH/s | ~255 W |
-| RTX 4070 Ti | ~1.21–1.25 MH/s | ~180 W |
-| RTX 4060 Laptop | ~440 kH/s | ~60 W |
+| Algorithm | GPU | Hashrate | Power |
+|---|---|---:|---:|
+| `smw16_2048` (`SVY`) | RTX 4070 Ti SUPER | ~1.55 MH/s | ~255 W |
+| `smw16_2048` (`SVY`) | RTX 4070 Ti | ~1.21–1.25 MH/s | ~180 W |
+| `smw16_2048` (`SVY`) | RTX 4060 Laptop | ~440 kH/s | ~60 W |
+| `nostra_scrypt` (`N`) | RTX 4070 Ti SUPER | ~84 kH/s | ~250 W |
+| `nostra_scrypt` (`N`) | RTX 4070 Ti | ~67–73 kH/s | ~220 W |
 
-*Approximate values with default auto-tuning (`--batch auto --matmul auto`). Actual hashrate varies with clocks, power limit, cooling, and driver version.*
+*Approximate values with default auto-tuning (`--batch auto`). Actual hashrate varies with clocks, power limit, cooling, and driver version.*
 
 ## Quick Start
 
@@ -29,18 +32,23 @@ Download the latest archive from [Releases](https://github.com/TravelerNeuer/iri
 
 ### Windows (x64)
 
-Extract the ZIP archive, edit `start-svy.bat` with your wallet address, or run directly:
+Extract the ZIP archive, edit `start-nostra.bat` or `start-svy.bat` with your wallet address, or run directly:
 
 ```cmd
+REM Nostra (N)
+irisminer.exe -a nostra_scrypt -o https://n-pool.gozero.trade -o https://n-pool.gozero.trade:8443 -u YOUR_NOSTRA_WALLET.rig01
+
+REM Solvyren (SVY)
 irisminer.exe -a smw16_2048 -o stratum+ssl://svy.suprnova.cc:8485 -o tls://pool.solvyren.com:18444 -u YOUR_SVY_WALLET.rig01 -p x
 ```
 
 ### Linux (x86_64)
 
 ```bash
-tar -xzf irisminer-0.2.3-linux-x86_64.tar.gz
-cd irisminer-0.2.3
-# Edit WALLET in start-svy.sh and launch, or run directly:
+tar -xzf irisminer-0.3.0-linux-x86_64.tar.gz
+cd irisminer-0.3.0
+# Edit WALLET in start-nostra.sh or start-svy.sh and launch, or run directly:
+./irisminer -a nostra_scrypt -o https://n-pool.gozero.trade -o https://n-pool.gozero.trade:8443 -u YOUR_NOSTRA_WALLET.rig01
 ./irisminer -a smw16_2048 -o stratum+ssl://svy.suprnova.cc:8485 -o tls://pool.solvyren.com:18444 -u YOUR_SVY_WALLET.rig01 -p x
 ```
 
@@ -50,8 +58,8 @@ Algorithm-specific flags are documented in each coin guide under `docs/algos/`.
 
 ```text
 -a, --algo <name>          Algorithm name or coin ticker (use --list-algos)
--o, --pool <url>           Pool URL (repeat -o for ordered failover; supports
-                           stratum+ssl://, stratum+tcp://, and tls://)
+-o, --pool <url>           Pool/node URL (repeat -o for ordered failover; supports
+                           stratum+ssl://, stratum+tcp://, tls://, https://, http://)
     --tls-ca <path>        Optional custom PEM CA certificate file for TLS verification
 -u, --user <wallet.worker> Payout wallet and optional worker name
 -p, --pass <password>      Pool password for Stratum v1 (default: x)
@@ -59,6 +67,7 @@ Algorithm-specific flags are documented in each coin guide under `docs/algos/`.
 -w, --worker <name>        Worker name (default: hostname)
 -d, --devices <list>       GPU index list: "all" (default) or "0,1,2"
     --batch <auto|N>       Batch size per GPU (default: auto, 1..131072)
+    --vram-reserve-mb <n>  Minimum free GPU memory in MiB (256..16384, default 1536)
     --lock-cclock <MHz>    Optional NVML GPU core clock lock (100..4000 MHz, admin/root)
     --lock-mclock <MHz>    Optional NVML GPU memory clock lock (100..25000 MHz, admin/root)
     --pl <watts>           Optional NVML GPU power limit (30..1000 W, restored on exit)
@@ -75,7 +84,7 @@ Algorithm-specific flags are documented in each coin guide under `docs/algos/`.
 
 ## HiveOS Custom Miner
 
-1. Copy the **`irisminer-<version>.tar.gz`** URL from [Releases](https://github.com/TravelerNeuer/irisminer/releases/latest) (e.g., `irisminer-0.2.3.tar.gz`).
+1. Copy the **`irisminer-<version>.tar.gz`** URL from [Releases](https://github.com/TravelerNeuer/irisminer/releases/latest) (e.g., `irisminer-0.3.0.tar.gz`).
 2. In your HiveOS Flight Sheet, select **Custom** miner and paste the URL into **Installation URL** (name `irisminer` and version are auto-detected).
 3. Set **Hash algorithm** (e.g., `smw16_2048`), **Wallet and worker template** (`%WAL%.%WORKER_NAME%`), **Pool URL** (one or more lines for automatic failover), and **Pass** (`x`).
 4. Add any optional algorithm or tuning flags in **Extra config arguments** (see the corresponding guide in `docs/algos/`).
