@@ -1,10 +1,10 @@
-# Nostra (`N`) — `nostra_scrypt` Guide
+# Nostra (`N`) — `-a nostra` Guide
 
 [Back to main README](../../README.md)
 
 ## Overview
 
-`nostra_scrypt` implements Nostra's `scrypt(N=4096, r=8, p=1)` proof-of-work for NVIDIA CUDA GPUs (`SM 6.1` through `SM 12.0`).
+Use `-a nostra` or `-a N` (`nostra_scrypt` is also accepted) to mine Nostra's `scrypt(N=4096, r=8, p=1)` proof-of-work on NVIDIA CUDA GPUs (`SM 6.1` through `SM 12.0`).
 
 - **DevFee**: `3.00%`.
 - **Automatic GPU tuning**: Automatically selects batch size per GPU at startup based on available VRAM and `--vram-reserve-mb` (default `1536` MiB).
@@ -26,20 +26,20 @@
 ### Windows (x64)
 
 ```cmd
-REM Pool mining with automatic port failover
-irisminer.exe -a nostra_scrypt -o https://n-pool.gozero.trade -o https://n-pool.gozero.trade:8443 -u YOUR_NOSTRA_WALLET.rig01
+REM Pool mining with automatic port failover ("-a nostra" or "-a N")
+irisminer.exe -a nostra -o https://n-pool.gozero.trade -o https://n-pool.gozero.trade:8443 -u YOUR_NOSTRA_WALLET.rig01
 
-REM Short algorithm alias (-a nostra or -a N)
-irisminer.exe -a nostra -o https://n-pool.gozero.trade -u YOUR_NOSTRA_WALLET.rig01
+REM Short ticker form
+irisminer.exe -a N -o https://n-pool.gozero.trade -u YOUR_NOSTRA_WALLET.rig01
 
 REM Local Nostra SOLO node
-irisminer.exe -a nostra_scrypt -o http://127.0.0.1:4210 -u YOUR_NOSTRA_WALLET.rig01
+irisminer.exe -a nostra -o http://127.0.0.1:4210 -u YOUR_NOSTRA_WALLET.rig01
 
 REM Optional NVML power limit (run as Administrator; restored cleanly on exit)
-irisminer.exe -a nostra_scrypt -o https://n-pool.gozero.trade -u YOUR_NOSTRA_WALLET.rig01 --pl 180
+irisminer.exe -a nostra -o https://n-pool.gozero.trade -u YOUR_NOSTRA_WALLET.rig01 --pl 180
 
 REM Offline 10-second GPU benchmark (no pool or wallet required)
-irisminer.exe -a nostra_scrypt --benchmark 10
+irisminer.exe -a nostra --benchmark 10
 ```
 
 ### Linux (x86_64)
@@ -52,13 +52,13 @@ cd irisminer-0.3.0
 ./start-nostra.sh
 
 # Option 2: Run directly with primary + failover pool
-./irisminer -a nostra_scrypt -o https://n-pool.gozero.trade -o https://n-pool.gozero.trade:8443 -u YOUR_NOSTRA_WALLET.rig01
+./irisminer -a nostra -o https://n-pool.gozero.trade -o https://n-pool.gozero.trade:8443 -u YOUR_NOSTRA_WALLET.rig01
 ```
 
 ### HiveOS Custom Miner Flight Sheet
 
 - **Installation URL**: `https://github.com/TravelerNeuer/irisminer/releases/download/v0.3.0/irisminer-0.3.0.tar.gz`
-- **Hash algorithm**: `nostra_scrypt`
+- **Hash algorithm**: `nostra` (or `N`)
 - **Wallet and worker template**: `%WAL%.%WORKER_NAME%`
 - **Pool URL**:
   ```text
@@ -82,7 +82,6 @@ cd irisminer-0.3.0
 | GPU | Hashrate | Power |
 |---|---:|---:|
 | RTX 4070 Ti SUPER | ~84 kH/s | ~250 W |
-| RTX 4070 Ti | ~67–73 kH/s | ~220 W |
-| RTX 4070 Ti (efficiency cap) | ~58 kH/s | ~170 W |
+| RTX 4070 Ti | ~66–73 kH/s | ~170–220 W |
 
-*Approximate values measured with default auto-tuning (`--batch auto`). You can test your own GPU locally at any time with `irisminer -a nostra_scrypt --benchmark 10`.*
+*Approximate values measured with default auto-tuning (`--batch auto`). You can test your own GPU locally at any time with `irisminer -a nostra --benchmark 10`.*
