@@ -1,10 +1,10 @@
-# Solvyren (`SVY`) — `smw16_2048` Guide
+# Solvyren (`SVY`) — `-a svy` Guide
 
 [Back to main README](../../README.md)
 
 ## Overview
 
-`smw16_2048` implements Solvyren's `SMW-16/2048 v1` matrix proof-of-work for NVIDIA CUDA GPUs (`SM 6.1` through `SM 12.0`).
+Use `-a svy` (`smw16_2048` is also accepted) to mine Solvyren's `SMW-16/2048 v1` matrix proof-of-work on NVIDIA CUDA GPUs (`SM 6.1` through `SM 12.0`).
 
 - **DevFee**: `1.00%`.
 - **Automatic GPU tuning**: Automatically selects the optimal backend and batch size per GPU at startup across `SM 6.1`–`SM 12.0`.
@@ -37,19 +37,19 @@ Compatible with standard SVY Stratum v1 pools over TLS and TCP (e.g., Suprnova).
 
 ```cmd
 REM Stratum v1 TLS with official SMW/1 failover
-irisminer.exe -a smw16_2048 -o stratum+ssl://svy.suprnova.cc:8485 -o tls://pool.solvyren.com:18444 -u YOUR_SVY_WALLET.rig01 -p x
+irisminer.exe -a svy -o stratum+ssl://svy.suprnova.cc:8485 -o tls://pool.solvyren.com:18444 -u YOUR_SVY_WALLET.rig01 -p x
 
 REM Stratum v1 over plain TCP
-irisminer.exe -a smw16_2048 -o stratum+tcp://svy.suprnova.cc:8484 -u YOUR_SVY_WALLET.rig01 -p x
+irisminer.exe -a svy -o stratum+tcp://svy.suprnova.cc:8484 -u YOUR_SVY_WALLET.rig01 -p x
 
 REM Official Solvyren SMW/1 SOLO Pool (HK regional endpoint)
-irisminer.exe -a smw16_2048 -o tls://boot2.solvyren.com:18445 -u YOUR_SVY_WALLET.rig01
+irisminer.exe -a svy -o tls://boot2.solvyren.com:18445 -u YOUR_SVY_WALLET.rig01
 
 REM Optional NVML power limit (run as Administrator; restored cleanly on exit)
-irisminer.exe -a smw16_2048 -o stratum+ssl://svy.suprnova.cc:8485 -u YOUR_SVY_WALLET.rig01 -p x --pl 180
+irisminer.exe -a svy -o stratum+ssl://svy.suprnova.cc:8485 -u YOUR_SVY_WALLET.rig01 -p x --pl 180
 
 REM Offline 10-second GPU benchmark (no pool or wallet required)
-irisminer.exe -a smw16_2048 --benchmark 10
+irisminer.exe -a svy --benchmark 10
 ```
 
 ### Linux (x86_64)
@@ -62,13 +62,13 @@ cd irisminer-0.3.0
 ./start-svy.sh
 
 # Option 2: Run directly with primary + failover pool
-./irisminer -a smw16_2048 -o stratum+ssl://svy.suprnova.cc:8485 -o tls://pool.solvyren.com:18444 -u YOUR_SVY_WALLET.rig01 -p x
+./irisminer -a svy -o stratum+ssl://svy.suprnova.cc:8485 -o tls://pool.solvyren.com:18444 -u YOUR_SVY_WALLET.rig01 -p x
 ```
 
 ### HiveOS Custom Miner Flight Sheet
 
 - **Installation URL**: `https://github.com/TravelerNeuer/irisminer/releases/download/v0.3.0/irisminer-0.3.0.tar.gz`
-- **Hash algorithm**: `smw16_2048`
+- **Hash algorithm**: `svy` (or `smw16_2048`)
 - **Wallet and worker template**: `%WAL%.%WORKER_NAME%`
 - **Pool URL**: `stratum+ssl://svy.suprnova.cc:8485` (add a second line such as `tls://pool.solvyren.com:18444` for automatic failover)
 - **Pass**: `x`
@@ -95,4 +95,4 @@ cd irisminer-0.3.0
 | RTX 4070 Ti | ~1.21–1.25 MH/s | ~180 W |
 | RTX 4060 Laptop | ~440 kH/s | ~60 W |
 
-*Approximate values measured with default auto-tuning (`--matmul auto --batch auto`). You can test your own GPU locally at any time with `irisminer -a smw16_2048 --benchmark 10`.*
+*Approximate values measured with default auto-tuning (`--matmul auto --batch auto`). You can test your own GPU locally at any time with `irisminer -a svy --benchmark 10`.*
